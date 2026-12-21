@@ -54,7 +54,7 @@ audio{width:100%;margin-top:8px}
 <header>
   <div class="kicker">English pronunciation awareness</div>
   <h1>Pronunciation Detective</h1>
-  <p class="sub">Kelimeleri tahmin et, dinle, kendi sesinle karşılaştır ve telaffuz alışkanlıklarını keşfet.</p>
+  <p class="sub">Kelimeyi önce kendi bildiğin gibi söyle ve kaydet, sonra modelle karşılaştırıp telaffuz alışkanlıklarını keşfet.</p>
 </header>
 
 <section class="card" aria-live="polite">
@@ -74,14 +74,8 @@ audio{width:100%;margin-top:8px}
 
   <div id="practice" class="hidden">
     <div class="panel">
-      <h3>1. Model telaffuzu dinle</h3>
-      <p class="small">Kelime için tanımlanan MP3 model kaydını çalar.</p>
-      <div class="actions"><button class="secondary" id="listenModel">▶ Modeli dinle</button></div>
-      <div class="status" id="modelStatus">Model ses dosyası hazır.</div>
-    </div>
-    <div class="panel">
-      <h3>2. Kendi telaffuzunu kaydet</h3>
-      <p class="small">Mikrofon izni ver. Kelimeyi doğal biçimde söyle; ardından kaydını dinle.</p>
+      <h3>1. Önce kendi telaffuzunu kaydet ve dinle</h3>
+      <p class="small">Mikrofon izni ver. Modele bakmadan önce kelimeyi kendi bildiğin doğal biçimde söyle; ardından kaydını dinle.</p>
       <div class="actions">
         <button id="record">● Kaydı başlat</button>
         <button class="ghost" id="stop" disabled>Kaydı bitir</button>
@@ -90,8 +84,14 @@ audio{width:100%;margin-top:8px}
       <div class="status" id="recordStatus">Henüz kayıt yapılmadı.</div>
     </div>
     <div class="panel">
+      <h3>2. Şimdi model telaffuzu dinle ve karşılaştır</h3>
+      <p class="small">Kendi kaydından sonra kelime için tanımlanan MP3 model kaydını çalar.</p>
+      <div class="actions"><button class="secondary" id="listenModel">▶ Modeli dinle</button></div>
+      <div class="status" id="modelStatus">Model ses dosyası hazır.</div>
+    </div>
+    <div class="panel">
       <h3>3. Kendini değerlendir</h3>
-      <p class="small">Modeli ve kendi kaydını karşılaştırdıktan sonra sana en uygun seçeneği işaretle.</p>
+      <p class="small">Kendi kaydını ve modeli karşılaştırdıktan sonra sana en uygun seçeneği işaretle.</p>
       <div class="rating" id="ratings">
         <button class="ghost" data-rating="1">Çok farklı</button>
         <button class="ghost" data-rating="2">Biraz farklı</button>
@@ -111,7 +111,7 @@ audio{width:100%;margin-top:8px}
   <div class="wordlist" id="wordlist"></div>
 </section>
 
-<p class="notice"><strong>Önemli:</strong> Bu websitesinde mikrofon kaydı yalnızca bu sayfada tutulur, sayfa yenilenirse kayıt silinir. Bu websitesinin amacı telaffuz hatalarını düzeltmek değil, kullanıcıların farkındalıklarını artırmaktır. </p>
+<p class="notice"><strong>Önemli:</strong> Bu prototip telaffuzunu otomatik olarak doğru/yanlış diye puanlamaz. Kayıt ve dinleme, öğrencinin önce kendi telaffuzunu çıkarıp ardından modelle karşılaştırarak farkındalık geliştirmesi içindir. Model telaffuz yalnızca yüklenen MP3 dosyalarından çalınır. Mikrofon kaydı yalnızca bu sayfada tutulur; sayfa yenilenirse kayıt silinir.</p>
 </main>
 
 <script>
@@ -208,7 +208,7 @@ function handleNext(){
 $("showHint").addEventListener("click", () => {
   $("initialActions").classList.add("hidden");
   $("practice").classList.remove("hidden");
-  $("prompt").textContent = "Şimdi modeli dinle, kendini kaydet ve karşılaştır.";
+  $("prompt").textContent = "Önce kendi sesini kaydet ve dinle; ardından modeli dinleyip karşılaştır.";
 });
 
 $("listenModel").addEventListener("click", async () => {
@@ -241,7 +241,7 @@ $("record").addEventListener("click", async () => {
       audioUrl = URL.createObjectURL(blob);
       $("playback").src = audioUrl;
       $("playback").classList.remove("hidden");
-      $("recordStatus").textContent = "Kayıt hazır. Dinleyip modelle karşılaştır.";
+      $("recordStatus").textContent = "Kayıt hazır. Dinledikten sonra modeli açıp karşılaştır.";
       stream.getTracks().forEach(t => t.stop());
     };
     recorder.start();
